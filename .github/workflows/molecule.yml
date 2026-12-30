@@ -1,23 +1,10 @@
 ---
 name: molecule
 
-env:
-  DEVBOX_VERSION: ${{ vars.DEVBOX_VERSION }}
-
 on:
   pull_request:
     branches:
       - master
-    paths:
-      - "molecule/**"
-      - "playbooks/**"
-      - "requirements.yml"
-      - "Makefile"
-      - "pyproject.toml"
-      - "poetry.lock"
-      - "devbox.json"
-      - "devbox.lock"
-      - .github/workflows/molecule.yml
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -33,29 +20,31 @@ jobs:
           - create
           - sync
         image:
-          - name: ubuntu2204
+          - name: ubuntu2404
             command: /lib/systemd/systemd
-          - name: debian12
+          - name: debian13
             command: /lib/systemd/systemd
     steps:
-      - name: Check out the codebase
-        uses: actions/checkout@v4
-
-      - name: Install devbox
-        uses: jetify-com/devbox-install-action@v0.13.0
+      - name: Run devbox tests
+        uses: pokerops/ansible-utils@master
         with:
-          enable-cache: true
+          run: >
+            just
+            --set MOLECULE_SCENARIO ${{ matrix.scenario }}
+            --set MOLECULE_DOCKER_IMAGE ${{ matrix.image.name }}
+            --set MOLECULE_DOCKER_COMMAND ${{ matrix.image.command }}
+            --set R2_ACCOUNT_ID "${{ secrets.R2_ACCOUNT_ID }}"
+            --set R2_ACCESS_KEY_ID "${{ secrets.R2_ACCESS_KEY_ID }}"
+            --set R2_SECRET_ACCESS_KEY "${{ secrets.R2_SECRET_ACCESS_KEY }}"
+            --set CLOUDFLARE_EMAIL "${{ secrets.CLOUDFLARE_EMAIL }}"
+            --set CLOUDFLARE_API_TOKEN "${{ secrets.CLOUDFLARE_API_TOKEN }}"
+            requirements test
 
-      - name: Run molecule tests.
-        run: devbox run make test
-        env:
-          PY_COLORS: "1"
-          ANSIBLE_FORCE_COLOR: "1"
-          MOLECULE_DOCKER_IMAGE: ${{ matrix.image.name }}
-          MOLECULE_DOCKER_COMMAND: ${{ matrix.image.command }}
-          MOLECULE_SCENARIO: ${{ matrix.scenario }}
-          R2_ACCOUNT_ID: "${{ secrets.R2_ACCOUNT_ID }}"
-          R2_ACCESS_KEY_ID: "${{ secrets.R2_ACCESS_KEY_ID }}"
-          R2_SECRET_ACCESS_KEY: "${{ secrets.R2_SECRET_ACCESS_KEY }}"
-          CLOUDFLARE_EMAIL: "${{ secrets.CLOUDFLARE_EMAIL }}"
-          CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}"
+      - name: Upload install logs
+        uses: actions/upload-artifact@v4
+        with:
+          name: install.${{ matrix.image.name }}
+          path: |
+            ${{ env.MOLECULE_LOGDIR }}/*.log
+          if-no-files-found: ignore
+        if: always()

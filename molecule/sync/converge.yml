@@ -9,6 +9,7 @@
       vars:
         _paths: "{{ r2_buckets | map(attribute='bucket_paths') | flatten }}"
       loop: "{{ _paths }}"
+      tags: skip_ansible_lint
 
     - name: Create temporal files
       ansible.builtin.tempfile:

@@ -38,10 +38,10 @@ Please make sure your environment has [docker](https://www.docker.com) installed
 
 Collection is tested against the following distributions (docker images):
 
-- Ubuntu Jammy
-- Debian Bookworm
+- Ubuntu Noble
+- Debian Trixie
 
-You can test the role directly from sources using command `make test`
+You can test the role directly from sources using command `just test`
 
 ## License
 

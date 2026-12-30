@@ -5,7 +5,7 @@
     - name: Set R2 bucket facts
       ansible.builtin.set_fact:
         r2_buckets:
-          - name: "{{ bucket_prefix}}-custom"
+          - name: "{{ bucket_prefix }}-custom"
             custom_domains:
               - name: "{{ bucket_prefix }}.wpnops.dev"
           - name: "{{ bucket_prefix }}-private"
@@ -30,7 +30,7 @@
     - name: Set R2 bucket facts
       ansible.builtin.set_fact:
         r2_buckets:
-          - name: "{{ bucket_prefix}}-custom"
+          - name: "{{ bucket_prefix }}-custom"
             custom_domains:
               - name: molecule.wpnops.dev
           - name: "{{ bucket_prefix }}-private"

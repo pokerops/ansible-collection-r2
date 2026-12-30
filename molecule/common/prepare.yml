@@ -4,7 +4,7 @@
   become: true
   tasks:
     - name: Manage debian pre tasks
-      when: ansible_os_family == 'Debian'
+      when: ansible_facts.os_family == 'Debian'
       block:
         - name: Update apt repos
           ansible.builtin.apt:
