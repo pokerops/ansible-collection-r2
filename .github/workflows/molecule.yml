@@ -15,8 +15,8 @@ jobs:
     name: molecule
     runs-on: ubuntu-latest
     strategy:
+      max-parallel: 1
       matrix:
-        max-parallel: 1
         scenario:
           - create
           - sync
