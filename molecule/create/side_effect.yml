@@ -13,7 +13,7 @@
           - name: "{{ bucket_prefix }}-public"
             public: true
       vars:
-        _hosts: "{{ play_hosts + ['localhost'] }}"
+        _hosts: "{{ ansible_play_hosts + ['localhost'] }}"
       delegate_to: "{{ item }}"
       delegate_facts: true
       loop: "{{ _hosts }}"
@@ -37,7 +37,7 @@
             state: absent
           - name: "{{ bucket_prefix }}-public"
       vars:
-        _hosts: "{{ play_hosts + ['localhost'] }}"
+        _hosts: "{{ ansible_play_hosts + ['localhost'] }}"
       delegate_to: "{{ item }}"
       delegate_facts: true
       loop: "{{ _hosts }}"
