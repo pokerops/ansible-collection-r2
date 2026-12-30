@@ -57,7 +57,12 @@
               - boto3
               - botocore
               - python-dateutil
+              - packaging
             virtualenv: "{{ _virtualenv_path }}"
+
+        - name: Record python interpreter path
+          ansible.builtin.set_fact:
+            _environment_python: "{{ ansible_facts.python.executable }}"
 
         - name: Change python interpreter
           ansible.builtin.set_fact:
@@ -128,8 +133,11 @@
           loop: "{{ _sync_jobs | map(attribute='ansible_job_id') }}"
 
       always:
+        - name: Restore python interpreter
+          ansible.builtin.set_fact:
+            ansible_python_interpreter: "{{ _environment_python }}"
+
         - name: Destroy virtualenv
           ansible.builtin.file:
             path: "{{ _virtualenv_tmpdir.path }}"
             state: absent
-          when: r2_virtualenv_destroy | default('true') | bool
