@@ -12,11 +12,6 @@
             state: absent
           - name: "{{ bucket_prefix }}-public"
             public: true
-      vars:
-        _hosts: "{{ ansible_play_hosts + ['localhost'] }}"
-      delegate_to: "{{ item }}"
-      delegate_facts: true
-      loop: "{{ _hosts }}"
 
 - name: Import r2 install playbook
   ansible.builtin.import_playbook: pokerops.r2.install
@@ -36,11 +31,6 @@
           - name: "{{ bucket_prefix }}-private"
             state: absent
           - name: "{{ bucket_prefix }}-public"
-      vars:
-        _hosts: "{{ ansible_play_hosts + ['localhost'] }}"
-      delegate_to: "{{ item }}"
-      delegate_facts: true
-      loop: "{{ _hosts }}"
 
 - name: Import r2 install playbook
   ansible.builtin.import_playbook: pokerops.r2.install

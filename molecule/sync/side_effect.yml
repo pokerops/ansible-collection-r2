@@ -11,8 +11,6 @@
               - local: /tmp/molecule
                 remote: test
                 delete: true
-      delegate_to: localhost
-      delegate_facts: true
 
 - name: Import r2 sync playbook
   ansible.builtin.import_playbook: pokerops.r2.sync
