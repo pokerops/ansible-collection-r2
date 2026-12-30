@@ -1,6 +1,8 @@
 ---
-roles: []
 collections:
+  - name: pokerops.r2
+    source: .
+    type: dir
   - name: nephelaiio.plugins
   - name: community.aws
   - name: amazon.aws

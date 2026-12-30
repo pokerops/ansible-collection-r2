@@ -1,7 +1,7 @@
 ---
 namespace: pokerops
 name: r2
-version: 0.0.4
+version: 0.1.0
 readme: README.md
 authors:
   - Carlos Gonzalez <43476850+carlosgo13@users.noreply.github.com>
@@ -9,8 +9,8 @@ description: Cloudflare R2 collection
 license:
   - MIT
 tags:
-  - cloudflare
-  - r2
+  - application
+  - storage
 dependencies:
   "nephelaiio.plugins": "*"
   "amazon.aws": "*"

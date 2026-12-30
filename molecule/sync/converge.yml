@@ -9,6 +9,7 @@
       vars:
         _paths: "{{ r2_buckets | map(attribute='bucket_paths') | flatten }}"
       loop: "{{ _paths }}"
+      tags: skip_ansible_lint
 
     - name: Create temporal files
       ansible.builtin.tempfile:
@@ -34,8 +35,6 @@
 
 - name: Import r2 sync playbook
   ansible.builtin.import_playbook: pokerops.r2.sync
-  vars:
-    r2_virtualenv_destroy: false
 
 - name: Import verify playbook
   ansible.builtin.import_playbook: ./verify.yml

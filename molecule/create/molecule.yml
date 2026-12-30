@@ -8,7 +8,7 @@ driver:
   name: docker
 platforms:
   - name: r2-${MOLECULE_SCENARIO_NAME}-01
-    image: "geerlingguy/docker-${MOLECULE_DOCKER_IMAGE:-ubuntu2204}-ansible:latest"
+    image: "geerlingguy/docker-${MOLECULE_DOCKER_IMAGE:-ubuntu2404}-ansible:latest"
     command: ${MOLECULE_DOCKER_COMMAND:-""}
     cgroupns_mode: host
     privileged: true
@@ -29,9 +29,9 @@ provisioner:
   inventory:
     group_vars:
       all:
-        bucket_prefix: "molecule-create-${MOLECULE_DOCKER_IMAGE:-ubuntu2204}"
+        bucket_prefix: "molecule-create-${MOLECULE_DOCKER_IMAGE:-ubuntu2404}"
         r2_buckets:
-          - name: "{{ bucket_prefix}}-custom"
+          - name: "{{ bucket_prefix }}-custom"
             custom_domains:
               - name: "{{ bucket_prefix }}.wpnops.dev"
           - name: "{{ bucket_prefix }}-private"
