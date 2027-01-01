@@ -2,7 +2,6 @@
   "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.16.0/.schema/devbox.schema.json",
   "include": ["github:pokerops/ansible-utils?dir=devbox/molecule"],
   "env": {
-    "ANSIBLE_GALAXY_DISABLE": "true",
     "ANSIBLE_GALAXY_DISABLE": "${ANSIBLE_GALAXY_DISABLE:-true}"
   }
 }
